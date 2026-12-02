@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Suraj Zalke ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI Developer &amp; Software Engineer</title>
-<meta name="description" content="Portfolio of Suraj Zalke ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI developer and software engineer building intelligent assistants, automation systems, computer vision applications and modern software.">
-<meta property="og:title" content="Suraj Zalke ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI Developer & Software Engineer">
+<title>Suraj Zalke — AI Developer &amp; Software Engineer</title>
+<meta name="description" content="Portfolio of Suraj Zalke — AI developer and software engineer building intelligent assistants, automation systems, computer vision applications and modern software.">
+<meta property="og:title" content="Suraj Zalke — AI Developer & Software Engineer">
 <meta property="og:description" content="Building intelligent systems that understand, reason, verify and act.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%23070a0f%22 stroke=%22%2354e6ff%22 stroke-width=%224%22/><circle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%2354e6ff%22/></svg>">
@@ -258,8 +258,8 @@ svg.connections path.active{stroke:var(--cyan);stroke-width:1.4;}
 .phil-item h4{font-family:var(--font-display);font-size:20px;font-weight:600;margin-bottom:8px;}
 .phil-item p{color:var(--muted);font-size:14.5px;line-height:1.7;max-width:560px;}
 .phil-quote{margin-top:50px;font-family:var(--font-display);font-size:clamp(19px,2.4vw,26px);line-height:1.5;color:var(--text);max-width:680px;font-weight:500;}
-.phil-quote::before{content:"ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ";color:var(--cyan);}
-.phil-quote::after{content:"ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â";color:var(--cyan);}
+.phil-quote::before{content:"“";color:var(--cyan);}
+.phil-quote::after{content:"”";color:var(--cyan);}
 
 /* ---------- lab ---------- */
 .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
@@ -557,7 +557,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 34px;}
 .cert-modal-content{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:30px;background:rgba(5,7,10,.5);}
 .cert-modal-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5);}
 .cert-clickable{cursor:pointer;position:relative;}
-.cert-clickable::after{content:"ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â";position:absolute;bottom:12px;right:12px;font-size:24px;opacity:0;transition:all .3s cubic-bezier(.2,.7,.2,1);background:rgba(84,230,255,.15);width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);}
+.cert-clickable::after{content:"🔍";position:absolute;bottom:12px;right:12px;font-size:24px;opacity:0;transition:all .3s cubic-bezier(.2,.7,.2,1);background:rgba(84,230,255,.15);width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);}
 .cert-clickable:hover::after{opacity:1;transform:scale(1.2);}
 
 body.recruiter #hero-canvas,body.recruiter .hero-panels{display:none;}
@@ -1311,12 +1311,37 @@ h1.headline .grad{
 /* ---------- hero motion UI reveal ---------- */
 .hero-status,.hero-sub,.hero-desc,.hero-actions{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
 .hero-status.in,.hero-sub.in,.hero-desc.in,.hero-actions.in{opacity:1;transform:translateY(0);}
+#install-overlay{position:fixed;inset:0;z-index:9000;background:#05070a;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease;}
+#install-overlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.install-inner{width:min(480px,90vw);display:flex;flex-direction:column;align-items:center;gap:20px;font-family:var(--font-mono);}
+.install-logo{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;}
+.install-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);display:inline-block;animation:installPulse 1s ease-in-out infinite;}
+@keyframes installPulse{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.4);opacity:1;}}
+.install-title{font-size:11px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;}
+.install-bar-wrap{width:100%;height:2px;background:rgba(148,168,190,.14);border-radius:2px;overflow:hidden;}
+.install-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px;transition:width .12s linear;}
+.install-lines{width:100%;min-height:80px;font-size:11px;line-height:1.9;color:var(--muted);letter-spacing:.06em;}
+.install-line{opacity:0;animation:installFade .3s forwards;}
+.install-line.ok{color:var(--cyan);}
+@keyframes installFade{to{opacity:1;}}
+.install-skip{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--muted-2);border:1px solid var(--line);padding:7px 16px;border-radius:20px;background:none;cursor:pointer;transition:color .2s,border-color .2s;}
+.install-skip:hover{color:var(--cyan);border-color:var(--cyan);}
 </style>
 </head>
 <body>
 
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-bar"></div>
+<div id="install-overlay">
+  <div class="install-inner">
+    <div class="install-logo"><span class="install-dot"></span>SZ</div>
+    <div class="install-title" id="install-title">INITIALIZING SYSTEM</div>
+    <div class="install-bar-wrap"><div class="install-bar" id="install-bar"></div></div>
+    <div class="install-lines" id="install-lines"></div>
+    <button class="install-skip" id="install-skip">SKIP →</button>
+  </div>
+</div>
+
 
 <!-- CURSOR -->
 <div id="cursor"></div>
@@ -1350,7 +1375,7 @@ h1.headline .grad{
     <a href="#contact" onclick="closeNav()">Contact</a>
   </div>
   <div class="nav-status"><span class="d"></span>ONLINE</div>
-  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">ÃƒÂ¢Ã‹Å“Ã‚Â°</button>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
 </nav>
 
 <!-- HERO -->
@@ -1370,7 +1395,7 @@ h1.headline .grad{
       <div class="hero-sub"><span id="tw-text"></span><span class="tw-cursor">|</span></div>
       <p class="hero-desc">I design and build intelligent software systems that combine artificial intelligence, automation, computer vision, voice interaction, and real-world workflows.</p>
       <div class="hero-actions">
-        <a href="#work" class="btn btn-primary">Explore My Work <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span></a>
+        <a href="#work" class="btn btn-primary">Explore My Work <span class="arrow">→</span></a>
         <a href="#resume" class="btn btn-ghost">View Resume</a>
         <a href="#contact" class="btn btn-ghost">Contact</a>
       </div>
@@ -1384,15 +1409,15 @@ h1.headline .grad{
   <div class="wrap">
     <div class="section-head reveal">
       <div class="eyebrow">System Journey</div>
-      <h2 class="title">Build ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Think ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Engineer ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢<br>Experiment ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Automate ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ Evolve.</h2>
-      <p class="lead">The loop behind every system I build ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â on repeat, one cycle at a time.</p>
+      <h2 class="title">Build → Think → Engineer →<br>Experiment → Automate → Evolve.</h2>
+      <p class="lead">The loop behind every system I build — on repeat, one cycle at a time.</p>
     </div>
     <div class="glass-slideshow reveal" id="journeySlideshow">
       <div class="slide-track" id="slideTrack"></div>
       <div class="slide-controls">
-        <button class="slide-arrow" id="slidePrev" aria-label="Previous">ÃƒÂ¢Ã¢â‚¬Â Ã‚Â</button>
+        <button class="slide-arrow" id="slidePrev" aria-label="Previous">←</button>
         <div class="slide-dots" id="slideDots"></div>
-        <button class="slide-arrow" id="slideNext" aria-label="Next">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</button>
+        <button class="slide-arrow" id="slideNext" aria-label="Next">→</button>
       </div>
       <div class="slide-progress"><div class="slide-progress-bar" id="slideProgressBar"></div></div>
     </div>
@@ -1408,11 +1433,11 @@ h1.headline .grad{
       <p class="lead">I enjoy building systems where software doesn't simply display information, but understands inputs, processes context, makes decisions, performs actions, and verifies results.</p>
     </div>
     <div class="flow reveal" id="flowRow">
-      <div class="flow-step" data-i="0">Input</div><span class="flow-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
-      <div class="flow-step" data-i="1">Understanding</div><span class="flow-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
-      <div class="flow-step" data-i="2">Reasoning</div><span class="flow-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
-      <div class="flow-step" data-i="3">Planning</div><span class="flow-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
-      <div class="flow-step" data-i="4">Action</div><span class="flow-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>
+      <div class="flow-step" data-i="0">Input</div><span class="flow-arrow">→</span>
+      <div class="flow-step" data-i="1">Understanding</div><span class="flow-arrow">→</span>
+      <div class="flow-step" data-i="2">Reasoning</div><span class="flow-arrow">→</span>
+      <div class="flow-step" data-i="3">Planning</div><span class="flow-arrow">→</span>
+      <div class="flow-step" data-i="4">Action</div><span class="flow-arrow">→</span>
       <div class="flow-step" data-i="5">Verification</div>
     </div>
   </div>
@@ -1428,7 +1453,7 @@ h1.headline .grad{
     </div>
     <div class="diagram-box reveal">
       <div class="diagram-nodes" id="diagramNodes"></div>
-      <div class="node-desc" id="nodeDesc">Hover a node to explore the flow ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</div>
+      <div class="node-desc" id="nodeDesc">Hover a node to explore the flow →</div>
     </div>
   </div>
 </section>
@@ -1455,23 +1480,23 @@ h1.headline .grad{
     <div class="eyebrow reveal" style="margin-top:70px;">SK Architecture</div>
     <div class="arch-flow reveal">
       <div class="arch-node">Voice / Text Input</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Speech / Input Processing</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Intent Classifier</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node core">SK Brain</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Agentic Planner</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">API / Tool Orchestration</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Action Execution</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Execution Verifier</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Response Validator</div>
-      <div class="arch-arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</div>
+      <div class="arch-arrow">↓</div>
       <div class="arch-node">Voice / Text Response</div>
     </div>
     <div class="arch-parallel reveal">
@@ -1483,9 +1508,9 @@ h1.headline .grad{
 
     <div class="eyebrow reveal" style="margin-top:60px;">Try SK</div>
     <div class="console reveal">
-      <div class="console-head"><span></span><span></span><span></span><b>SK // INTELLIGENT ASSISTANT ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â PORTFOLIO DEMO</b></div>
+      <div class="console-head"><span></span><span></span><span></span><b>SK // INTELLIGENT ASSISTANT — PORTFOLIO DEMO</b></div>
       <div class="console-body" id="consoleBody">
-        <div class="out">SK console initialized. This is a controlled portfolio demonstration ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no live systems, credentials or personal data are connected. Try a command below.</div>
+        <div class="out">SK console initialized. This is a controlled portfolio demonstration — no live systems, credentials or personal data are connected. Try a command below.</div>
       </div>
       <div class="console-hints">
         <button onclick="runCmd('show architecture')">show architecture</button>
@@ -1507,7 +1532,7 @@ h1.headline .grad{
     <div class="section-head reveal-blur">
       <div class="eyebrow">Project Universe</div>
       <h2 class="title">Systems I've actually built.</h2>
-      <p class="lead">Real, shipped work ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â each one honestly labeled by status. No inflated claims, no fabricated metrics.</p>
+      <p class="lead">Real, shipped work — each one honestly labeled by status. No inflated claims, no fabricated metrics.</p>
     </div>
     <div class="glass-tabs reveal" id="filters">
       <span class="tab-highlight" id="tabHighlight"></span>
@@ -1557,7 +1582,7 @@ h1.headline .grad{
     <div class="section-head reveal-scale">
       <div class="eyebrow">SZ Lab</div>
       <h2 class="title">Experiments, prototypes &amp; systems in progress.</h2>
-      <p class="lead">Currently building ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â high-level descriptions only, no private implementation details exposed.</p>
+      <p class="lead">Currently building — high-level descriptions only, no private implementation details exposed.</p>
     </div>
     <div class="lab-grid reveal" id="labGrid"></div>
   </div>
@@ -1580,7 +1605,7 @@ h1.headline .grad{
         <div class="eyebrow">About</div>
         <div class="about-role" id="aboutRole"></div>
         <h2 class="title" style="margin-bottom:22px;">The builder behind the system.</h2>
-        <p><strong>Suraj Zalke</strong> is an independent AI developer and software engineer focused on building intelligent systems ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â software that goes beyond displaying information to actually understanding context, making decisions, and verifying outcomes.</p>
+        <p><strong>Suraj Zalke</strong> is an independent AI developer and software engineer focused on building intelligent systems — software that goes beyond displaying information to actually understanding context, making decisions, and verifying outcomes.</p>
         <p>His work spans <strong>AI-driven applications, automation tooling, computer vision, and voice interfaces</strong>, alongside practical web platforms built for real users, including students and educators.</p>
         <p>He approaches engineering the same way at every layer: understand the problem, architect a clear system, build it deliberately, verify it actually works, and keep evolving it.</p>
       </div>
@@ -1598,9 +1623,9 @@ h1.headline .grad{
     <div class="resume-box reveal">
       <div>
         <h3>Download the full resume</h3>
-        <p>Education, technical skills, projects and verified experience ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â in one document. View the detailed resume with animations.</p>
+        <p>Education, technical skills, projects and verified experience — in one document. View the detailed resume with animations.</p>
       </div>
-      <button class="btn btn-primary" id="resumeBtn">View Resume <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Å“</span></button>
+      <button class="btn btn-primary" id="resumeBtn">View Resume <span class="arrow">↓</span></button>
     </div>
   </div>
 </section>
@@ -1612,9 +1637,9 @@ h1.headline .grad{
       <h2>Professional Resume</h2>
       <div class="resume-actions">
         <button class="resume-download-btn" id="downloadPdfBtn" onclick="downloadResume()">
-          <span>ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¥</span> Download PDF
+          <span>📥</span> Download PDF
         </button>
-        <button class="resume-close" id="resumeClose">ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢</button>
+        <button class="resume-close" id="resumeClose">✕</button>
       </div>
     </div>
     
@@ -1632,15 +1657,15 @@ h1.headline .grad{
           </div>
           <div class="profile-contact">
             <div class="contact-item">
-              <span>ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â§</span>
+              <span>📧</span>
               <a href="mailto:hello@surajzalke.dev" style="color:var(--muted);text-decoration:none;">hello@surajzalke.dev</a>
             </div>
             <div class="contact-item">
-              <span>ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬â€</span>
+              <span>🔗</span>
               <a href="https://github.com/" target="_blank" style="color:var(--muted);text-decoration:none;">github.com/surajzalke</a>
             </div>
             <div class="contact-item">
-              <span>ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â¼</span>
+              <span>💼</span>
               <a href="https://linkedin.com/" target="_blank" style="color:var(--muted);text-decoration:none;">LinkedIn Profile</a>
             </div>
           </div>
@@ -1712,9 +1737,9 @@ h1.headline .grad{
           <div class="resume-entry">
             <div class="resume-entry-header">
               <div class="resume-entry-title">Hackathon Team Leader</div>
-              <div class="resume-entry-meta">2026 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Present</div>
+              <div class="resume-entry-meta">2026 – Present</div>
             </div>
-            <div class="resume-entry-subtitle">PCCOER Team ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 6 Members</div>
+            <div class="resume-entry-subtitle">PCCOER Team — 6 Members</div>
             <div class="resume-entry-desc">Leading and coordinating a 6-member hackathon team at PCCOER, Pune. Responsible for team strategy, task delegation, and technical direction across AI, web development and competitive programming tracks.</div>
             <div class="resume-skills">
               <span>Leadership</span>
@@ -1875,7 +1900,7 @@ h1.headline .grad{
           
           <div class="resume-entry">
             <div class="resume-entry-header">
-              <div class="resume-entry-title">CCDE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Certified Cyber Defense Professional Expert</div>
+              <div class="resume-entry-title">CCDE – Certified Cyber Defense Professional Expert</div>
               <div class="resume-entry-meta">April 24, 2025</div>
             </div>
             <div class="resume-entry-subtitle">CCDE Institute</div>
@@ -1906,19 +1931,19 @@ h1.headline .grad{
           <div class="resume-section-title">Achievements</div>
           
           <div class="resume-entry">
-            <div class="resume-entry-desc">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Built 4+ major AI Web Applications used by thousands of students</div>
+            <div class="resume-entry-desc">✓ Built 4+ major AI Web Applications used by thousands of students</div>
           </div>
           <div class="resume-entry">
-            <div class="resume-entry-desc">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Strong expertise in AI, Automation & Problem Solving</div>
+            <div class="resume-entry-desc">✓ Strong expertise in AI, Automation & Problem Solving</div>
           </div>
           <div class="resume-entry">
-            <div class="resume-entry-desc">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Trusted by thousands of students & educators globally</div>
+            <div class="resume-entry-desc">✓ Trusted by thousands of students & educators globally</div>
           </div>
           <div class="resume-entry">
-            <div class="resume-entry-desc">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Consistent in coding practice & continuous learning</div>
+            <div class="resume-entry-desc">✓ Consistent in coding practice & continuous learning</div>
           </div>
           <div class="resume-entry">
-            <div class="resume-entry-desc">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Focused on building real-world impactful applications</div>
+            <div class="resume-entry-desc">✓ Focused on building real-world impactful applications</div>
           </div>
         </div>
 
@@ -1927,7 +1952,7 @@ h1.headline .grad{
           <div class="resume-section-title">Interests & Focus Areas</div>
           <div class="resume-entry">
             <div class="resume-entry-subtitle">Currently Exploring</div>
-            <div class="resume-entry-desc">AI & Machine Learning ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Web Development ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Automation ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Cybersecurity ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Problem Solving ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Full-Stack Development ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Advanced agentic AI systems ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Real-time computer vision applications</div>
+            <div class="resume-entry-desc">AI & Machine Learning • Web Development • Automation • Cybersecurity • Problem Solving • Full-Stack Development • Advanced agentic AI systems • Real-time computer vision applications</div>
           </div>
         </div>
       </div>
@@ -2045,13 +2070,13 @@ h1.headline .grad{
         </div>
       </div>
 
-      <!-- New: LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Git & GitHub -->
+      <!-- New: Let’s Git It — Git & GitHub -->
       <div class="cert-gallery-item">
-        <div class="cert-image-wrapper cert-clickable" onclick="openCertModal('certificates/git-github-gdg.jpg', 'LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Git & GitHub', 'September 30, 2026')">
-          <img src="certificates/git-github-gdg.jpg" alt="LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Git & GitHub certificate" class="cert-image" loading="lazy">
+        <div class="cert-image-wrapper cert-clickable" onclick="openCertModal('certificates/git-github-gdg.jpg', 'Let’s Git It — Git & GitHub', 'September 30, 2026')">
+          <img src="certificates/git-github-gdg.jpg" alt="Let’s Git It — Git & GitHub certificate" class="cert-image" loading="lazy">
           <div class="cert-overlay">
             <div class="cert-overlay-text">
-              <h4>LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It</h4>
+              <h4>Let’s Git It</h4>
               <p>September 30, 2026</p>
               <p class="cert-id">Click to view full certificate</p>
             </div>
@@ -2176,13 +2201,13 @@ h1.headline .grad{
     <div class="cert-details-grid reveal">
       <!-- Detail Card 1 -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â</div>
-            <h3>CCDE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ Cybersecurity Expert</h3>
+            <div class="cert-icon">🔐</div>
+            <h3>CCDE – Cybersecurity Expert</h3>
             <div class="cert-issuer">CCDE Institute</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ April 24, 2025</div>
+            <div class="cert-date">📅 April 24, 2025</div>
             <div class="cert-id-badge">
               <span class="badge-label">Credential ID:</span>
               <span class="badge-value">PREVIEW-6S-1725924024-Q0</span>
@@ -2195,7 +2220,7 @@ h1.headline .grad{
             </div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â</div>
+            <div class="cert-icon">🔐</div>
             <div class="back-row"><span>Issuer</span><b>CCDE Institute</b></div>
             <div class="back-row"><span>Issued</span><b>April 24, 2025</b></div>
             <div class="back-row"><span>Credential ID</span><b>PREVIEW-6S-1725924024-Q0</b></div>
@@ -2206,13 +2231,13 @@ h1.headline .grad{
 
       <!-- Detail Card 2 -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂºÃ‚Â¡ÃƒÂ¯Ã‚Â¸Ã‚Â</div>
+            <div class="cert-icon">🛡️</div>
             <h3>Cybersecurity Assessment</h3>
             <div class="cert-issuer">LearnTube</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ April 27, 2026</div>
+            <div class="cert-date">📅 April 27, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Credential ID:</span>
               <span class="badge-value">DJA-B-1-2432099-0</span>
@@ -2225,7 +2250,7 @@ h1.headline .grad{
             </div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂºÃ‚Â¡ÃƒÂ¯Ã‚Â¸Ã‚Â</div>
+            <div class="cert-icon">🛡️</div>
             <div class="back-row"><span>Issuer</span><b>LearnTube</b></div>
             <div class="back-row"><span>Issued</span><b>April 27, 2026</b></div>
             <div class="back-row"><span>Credential ID</span><b>DJA-B-1-2432099-0</b></div>
@@ -2236,13 +2261,13 @@ h1.headline .grad{
 
       <!-- Detail Card 3 -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€œ</div>
+            <div class="cert-icon">🤖</div>
             <h3>Google AI Fundamentals</h3>
             <div class="cert-issuer">Coursera (Google)</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ Issued 2025</div>
+            <div class="cert-date">📅 Issued 2025</div>
             <div class="cert-id-badge">
               <span class="badge-label">Verification:</span>
               <span class="badge-value">coursera.org/verify</span>
@@ -2255,7 +2280,7 @@ h1.headline .grad{
             </div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€œ</div>
+            <div class="cert-icon">🤖</div>
             <div class="back-row"><span>Issuer</span><b>Coursera (Google)</b></div>
             <div class="back-row"><span>Issued</span><b>2025</b></div>
             <div class="back-row"><span>Verify at</span><b>coursera.org/verify</b></div>
@@ -2266,13 +2291,13 @@ h1.headline .grad{
 
       <!-- Detail Card 4: HackerRank React -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ¢Ã…Â¡Ã¢â‚¬ÂºÃƒÂ¯Ã‚Â¸Ã‚Â</div>
+            <div class="cert-icon">⚛️</div>
             <h3>Frontend Developer (React)</h3>
             <div class="cert-issuer">HackerRank</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 16, 2026</div>
+            <div class="cert-date">📅 October 16, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Credential ID:</span>
               <span class="badge-value">A9004C617OBE</span>
@@ -2285,7 +2310,7 @@ h1.headline .grad{
             </div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ¢Ã…Â¡Ã¢â‚¬ÂºÃƒÂ¯Ã‚Â¸Ã‚Â</div>
+            <div class="cert-icon">⚛️</div>
             <div class="back-row"><span>Issuer</span><b>HackerRank</b></div>
             <div class="back-row"><span>Issued</span><b>October 16, 2026</b></div>
             <div class="back-row"><span>Credential ID</span><b>A9004C617OBE</b></div>
@@ -2296,13 +2321,13 @@ h1.headline .grad{
 
       <!-- Detail Card 5: HackerRank C# -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â»</div>
+            <div class="cert-icon">💻</div>
             <h3>C# (Basic)</h3>
             <div class="cert-issuer">HackerRank</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 16, 2026</div>
+            <div class="cert-date">📅 October 16, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Credential ID:</span>
               <span class="badge-value">A1F4939190EF</span>
@@ -2315,7 +2340,7 @@ h1.headline .grad{
             </div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â»</div>
+            <div class="cert-icon">💻</div>
             <div class="back-row"><span>Issuer</span><b>HackerRank</b></div>
             <div class="back-row"><span>Issued</span><b>October 16, 2026</b></div>
             <div class="back-row"><span>Credential ID</span><b>A1F4939190EF</b></div>
@@ -2326,13 +2351,13 @@ h1.headline .grad{
 
       <!-- Detail Card 6: HierroShield -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â</div>
+            <div class="cert-icon">🌐</div>
             <h3>Web Dev &amp; Emerging AI Technologies</h3>
             <div class="cert-issuer">HierroShield Pvt. Ltd.</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 24, 2026</div>
+            <div class="cert-date">📅 October 24, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Issued by:</span>
               <span class="badge-value">HierroShield Private Limited</span>
@@ -2345,7 +2370,7 @@ h1.headline .grad{
             </div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â</div>
+            <div class="cert-icon">🌐</div>
             <div class="back-row"><span>Issuer</span><b>HierroShield Pvt. Ltd.</b></div>
             <div class="back-row"><span>Issued</span><b>October 24, 2026</b></div>
             <div class="back-row"><span>Session</span><b>6 Hours</b></div>
@@ -2356,13 +2381,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: MATLAB Onramp -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â</div>
+            <div class="cert-icon">📐</div>
             <h3>MATLAB Onramp</h3>
             <div class="cert-issuer">MathWorks Training Services</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 12, 2026</div>
+            <div class="cert-date">📅 October 12, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Completion:</span>
               <span class="badge-value">100% self-paced course</span>
@@ -2371,31 +2396,31 @@ h1.headline .grad{
             <div class="cert-tags"><span>MATLAB</span><span>Programming</span><span>MathWorks</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â</div>
+            <div class="cert-icon">📐</div>
             <div class="back-row"><span>Issuer</span><b>MathWorks</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Progress</span><b>100%</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
         </div>
       </div>
 
-      <!-- New Detail Card: LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Git & GitHub -->
+      <!-- New Detail Card: Let’s Git It — Git & GitHub -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚ÂÃ¢â€žÂ¢</div>
-            <h3>LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Git &amp; GitHub</h3>
+            <div class="cert-icon">🐙</div>
+            <h3>Let’s Git It — Git &amp; GitHub</h3>
             <div class="cert-issuer">GDG on Campus PCCOER</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ September 30, 2026</div>
+            <div class="cert-date">📅 September 30, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Organized by:</span>
               <span class="badge-value">GDGoC PCCOER</span>
             </div>
-            <p class="cert-desc">Certificate of Participation for the LetÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s Git It session, showing enthusiasm in learning and practicing Git and GitHub fundamentals. Organized by Google Developer Groups on Campus, PCCOER.</p>
+            <p class="cert-desc">Certificate of Participation for the Let’s Git It session, showing enthusiasm in learning and practicing Git and GitHub fundamentals. Organized by Google Developer Groups on Campus, PCCOER.</p>
             <div class="cert-tags"><span>Git</span><span>GitHub</span><span>GDGoC</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚ÂÃ¢â€žÂ¢</div>
+            <div class="cert-icon">🐙</div>
             <div class="back-row"><span>Issuer</span><b>GDG on Campus PCCOER</b></div><div class="back-row"><span>Event date</span><b>September 30, 2026</b></div><div class="back-row"><span>Topic</span><b>Git &amp; GitHub</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
@@ -2404,13 +2429,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: The Agentic Shift -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€œ</div>
+            <div class="cert-icon">🤖</div>
             <h3>The Agentic Shift</h3>
             <div class="cert-issuer">GDG on Campus PCCOER</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 1, 2026</div>
+            <div class="cert-date">📅 October 1, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Organized by:</span>
               <span class="badge-value">GDGoC PCCOER</span>
@@ -2419,7 +2444,7 @@ h1.headline .grad{
             <div class="cert-tags"><span>Agentic AI</span><span>GDGoC</span><span>PCCOER</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€œ</div>
+            <div class="cert-icon">🤖</div>
             <div class="back-row"><span>Issuer</span><b>GDG on Campus PCCOER</b></div><div class="back-row"><span>Event date</span><b>October 1, 2026</b></div><div class="back-row"><span>Type</span><b>Participation</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
@@ -2428,13 +2453,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: Fundamentals of Agents -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€</div>
+            <div class="cert-icon">🤗</div>
             <h3>Fundamentals of Agents</h3>
             <div class="cert-issuer">Hugging Face</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ November 11, 2026</div>
+            <div class="cert-date">📅 November 11, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Course:</span>
               <span class="badge-value">Hugging Face Agents Course</span>
@@ -2443,8 +2468,8 @@ h1.headline .grad{
             <div class="cert-tags"><span>AI Agents</span><span>Hugging Face</span><span>LLMs</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€</div>
-            <div class="back-row"><span>Issuer</span><b>Hugging Face</b></div><div class="back-row"><span>Issued</span><b>November 11, 2026</b></div><div class="back-row"><span>Unit</span><b>1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Foundations of Agents</b></div>
+            <div class="cert-icon">🤗</div>
+            <div class="back-row"><span>Issuer</span><b>Hugging Face</b></div><div class="back-row"><span>Issued</span><b>November 11, 2026</b></div><div class="back-row"><span>Unit</span><b>1 — Foundations of Agents</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
         </div>
@@ -2452,13 +2477,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: Introduction to Generative AI Studio -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ¢Ã‹Å“Ã‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â</div>
+            <div class="cert-icon">☁️</div>
             <h3>Introduction to Generative AI Studio</h3>
-            <div class="cert-issuer">Google Cloud Ãƒâ€šÃ‚Â· Simplilearn SkillUP</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ November 14, 2026</div>
+            <div class="cert-issuer">Google Cloud · Simplilearn SkillUP</div>
+            <div class="cert-date">📅 November 14, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Certificate code:</span>
               <span class="badge-value">11030214</span>
@@ -2467,7 +2492,7 @@ h1.headline .grad{
             <div class="cert-tags"><span>Generative AI</span><span>Google Cloud</span><span>Vertex AI Studio</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ¢Ã‹Å“Ã‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â</div>
+            <div class="cert-icon">☁️</div>
             <div class="back-row"><span>Issuer</span><b>Google Cloud / Simplilearn</b></div><div class="back-row"><span>Issued</span><b>November 14, 2026</b></div><div class="back-row"><span>Code</span><b>11030214</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
@@ -2476,13 +2501,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: Getting Started with Machine Learning Algorithms -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â </div>
+            <div class="cert-icon">📊</div>
             <h3>Getting Started with Machine Learning Algorithms</h3>
             <div class="cert-issuer">Simplilearn SkillUP</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ November 14, 2026</div>
+            <div class="cert-date">📅 November 14, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Certificate code:</span>
               <span class="badge-value">11031449</span>
@@ -2491,7 +2516,7 @@ h1.headline .grad{
             <div class="cert-tags"><span>Machine Learning</span><span>Algorithms</span><span>Simplilearn</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â </div>
+            <div class="cert-icon">📊</div>
             <div class="back-row"><span>Issuer</span><b>Simplilearn SkillUP</b></div><div class="back-row"><span>Issued</span><b>November 14, 2026</b></div><div class="back-row"><span>Code</span><b>11031449</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
@@ -2500,13 +2525,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: Advisors & Consulting Services Job Simulation -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â³</div>
+            <div class="cert-icon">💳</div>
             <h3>Advisors &amp; Consulting Services Job Simulation</h3>
-            <div class="cert-issuer">Mastercard Ãƒâ€šÃ‚Â· Forage</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ November 14, 2026</div>
+            <div class="cert-issuer">Mastercard · Forage</div>
+            <div class="cert-date">📅 November 14, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Enrolment code:</span>
               <span class="badge-value">6af82ef9291935b560d46f60</span>
@@ -2515,8 +2540,8 @@ h1.headline .grad{
             <div class="cert-tags"><span>Consulting</span><span>Data Storytelling</span><span>Mastercard</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â³</div>
-            <div class="back-row"><span>Issuer</span><b>Mastercard via Forage</b></div><div class="back-row"><span>Issued</span><b>November 14, 2026</b></div><div class="back-row"><span>Tasks</span><b>Promotion optimization Ãƒâ€šÃ‚Â· Data-driven storytelling</b></div>
+            <div class="cert-icon">💳</div>
+            <div class="back-row"><span>Issuer</span><b>Mastercard via Forage</b></div><div class="back-row"><span>Issued</span><b>November 14, 2026</b></div><div class="back-row"><span>Tasks</span><b>Promotion optimization · Data-driven storytelling</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
         </div>
@@ -2524,13 +2549,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: GenAI Powered Data Analytics Job Simulation -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‹â€ </div>
+            <div class="cert-icon">📈</div>
             <h3>GenAI Powered Data Analytics Job Simulation</h3>
-            <div class="cert-issuer">TATA Ãƒâ€šÃ‚Â· Forage</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 12, 2026</div>
+            <div class="cert-issuer">TATA · Forage</div>
+            <div class="cert-date">📅 October 12, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Enrolment code:</span>
               <span class="badge-value">6accffefff985609d6813726</span>
@@ -2539,8 +2564,8 @@ h1.headline .grad{
             <div class="cert-tags"><span>GenAI</span><span>Data Analytics</span><span>TATA</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‹â€ </div>
-            <div class="back-row"><span>Issuer</span><b>TATA via Forage</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Tasks</span><b>EDA Ãƒâ€šÃ‚Â· Delinquency prediction Ãƒâ€šÃ‚Â· Collections strategy</b></div>
+            <div class="cert-icon">📈</div>
+            <div class="back-row"><span>Issuer</span><b>TATA via Forage</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Tasks</span><b>EDA · Delinquency prediction · Collections strategy</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
         </div>
@@ -2548,13 +2573,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: GenAI Job Simulation -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â¬</div>
+            <div class="cert-icon">💬</div>
             <h3>GenAI Job Simulation</h3>
-            <div class="cert-issuer">BCG X Ãƒâ€šÃ‚Â· Forage</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 12, 2026</div>
+            <div class="cert-issuer">BCG X · Forage</div>
+            <div class="cert-date">📅 October 12, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Enrolment code:</span>
               <span class="badge-value">6acd05ebc2a3c14a73dbaa5d</span>
@@ -2563,8 +2588,8 @@ h1.headline .grad{
             <div class="cert-tags"><span>GenAI</span><span>Chatbot</span><span>BCG X</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â¬</div>
-            <div class="back-row"><span>Issuer</span><b>BCG X via Forage</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Tasks</span><b>Data extraction Ãƒâ€šÃ‚Â· AI financial chatbot</b></div>
+            <div class="cert-icon">💬</div>
+            <div class="back-row"><span>Issuer</span><b>BCG X via Forage</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Tasks</span><b>Data extraction · AI financial chatbot</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
         </div>
@@ -2572,13 +2597,13 @@ h1.headline .grad{
 
       <!-- New Detail Card: Technology Job Simulation -->
       <div class="cert-card" onclick="this.classList.toggle('flipped')">
-        <span class="cert-flip-hint">flip ÃƒÂ¢Ã¢â‚¬Â Ã‚Â»</span>
+        <span class="cert-flip-hint">flip ↻</span>
         <div class="cert-flip-inner">
           <div class="cert-face cert-face-front">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â»</div>
+            <div class="cert-icon">💻</div>
             <h3>Technology Job Simulation</h3>
-            <div class="cert-issuer">Deloitte Ãƒâ€šÃ‚Â· Forage</div>
-            <div class="cert-date">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ October 12, 2026</div>
+            <div class="cert-issuer">Deloitte · Forage</div>
+            <div class="cert-date">📅 October 12, 2026</div>
             <div class="cert-id-badge">
               <span class="badge-label">Enrolment code:</span>
               <span class="badge-value">6accf446ff985609d67e43d3</span>
@@ -2587,8 +2612,8 @@ h1.headline .grad{
             <div class="cert-tags"><span>Coding</span><span>Development</span><span>Deloitte</span></div>
           </div>
           <div class="cert-face cert-face-back">
-            <div class="cert-icon">ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â»</div>
-            <div class="back-row"><span>Issuer</span><b>Deloitte via Forage</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Tasks</span><b>Coding Ãƒâ€šÃ‚Â· Development</b></div>
+            <div class="cert-icon">💻</div>
+            <div class="back-row"><span>Issuer</span><b>Deloitte via Forage</b></div><div class="back-row"><span>Issued</span><b>October 12, 2026</b></div><div class="back-row"><span>Tasks</span><b>Coding · Development</b></div>
             <p class="back-note">Tap again to flip back to the certificate summary.</p>
           </div>
         </div>
@@ -2598,21 +2623,21 @@ h1.headline .grad{
     <!-- Achievements Highlight -->
     <div class="achievements-box reveal">
       <div class="achievement-item">
-        <span class="achievement-icon">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span>
+        <span class="achievement-icon">✓</span>
         <div>
           <h4>4+ Major Applications</h4>
           <p>Built AI-powered applications used by thousands of students globally</p>
         </div>
       </div>
       <div class="achievement-item">
-        <span class="achievement-icon">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span>
+        <span class="achievement-icon">✓</span>
         <div>
           <h4>Trusted by Thousands</h4>
           <p>Strong reputation in AI, automation, and problem-solving excellence</p>
         </div>
       </div>
       <div class="achievement-item">
-        <span class="achievement-icon">ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span>
+        <span class="achievement-icon">✓</span>
         <div>
           <h4>Continuous Learning</h4>
           <p>Committed to professional development and latest technologies</p>
@@ -2632,7 +2657,7 @@ h1.headline .grad{
       <p class="lead">The teammate behind the ideas. We build, learn, and grow together.</p>
     </div>
 
-    <!-- Connection visual: Suraj ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬Â Sudiksha -->
+    <!-- Connection visual: Suraj ↔ Sudiksha -->
     <div class="collab-nodes reveal">
       <div class="collab-node">
         <div class="collab-node-dot">SZ</div>
@@ -2640,7 +2665,7 @@ h1.headline .grad{
       </div>
       <div class="collab-line"></div>
       <div class="collab-mid">
-        <div class="collab-mid-icon">ÃƒÂ¢Ã…Â¸Ã‚Â·</div>
+        <div class="collab-mid-icon">⟷</div>
         <div class="collab-mid-text">Build</div>
       </div>
       <div class="collab-line"></div>
@@ -2659,7 +2684,7 @@ h1.headline .grad{
         <div class="partner-photo-tag">SUDIKSHA SHINDE</div>
       </div>
       <div class="partner-details">
-        <div class="partner-role">First-Year B.Tech CSE Student ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ PCCOER, Pune</div>
+        <div class="partner-role">First-Year B.Tech CSE Student • PCCOER, Pune</div>
         <div class="partner-name">Sudiksha Shinde</div>
         <p class="partner-desc">Curious, clear, and always learning. I'm just starting my engineering journey and I enjoy turning ideas into things that work. Learning web development, data structures, algorithms, and exploring how AI can accelerate problem solving. Strong communicator with a focus on presentation and teamwork.</p>
         <div class="partner-skills">
@@ -2673,8 +2698,8 @@ h1.headline .grad{
           <span>Teamwork</span>
         </div>
         <div class="partner-links">
-          <a href="https://sudiksha-portfolio-ten.vercel.app/" target="_blank" rel="noopener" class="btn-partner">View Portfolio <span>ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€</span></a>
-          <a href="mailto:sudikshadeepakshinde@gmail.com" class="btn-partner-email">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â§ Email</a>
+          <a href="https://sudiksha-portfolio-ten.vercel.app/" target="_blank" rel="noopener" class="btn-partner">View Portfolio <span>↗</span></a>
+          <a href="mailto:sudikshadeepakshinde@gmail.com" class="btn-partner-email">📧 Email</a>
         </div>
       </div>
     </div>
@@ -2688,11 +2713,11 @@ h1.headline .grad{
     <div class="section-head reveal">
       <div class="eyebrow">Hackathon Team</div>
       <h2 class="title">The team I lead.</h2>
-      <p class="lead">My hackathon squad ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â five engineers building their foundations, competing together and learning fast. I lead and coordinate the team.</p>
+      <p class="lead">My hackathon squad — five engineers building their foundations, competing together and learning fast. I lead and coordinate the team.</p>
     </div>
 
     <div class="t-fx" style="display:flex;justify-content:center;">
-      <div class="team-leader-badge"><span class="leader-crown">ÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ¢â‚¬Ëœ</span>Suraj Zalke ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Team Leader &amp; Admin</div>
+      <div class="team-leader-badge"><span class="leader-crown">👑</span>Suraj Zalke — Team Leader &amp; Admin</div>
     </div>
 
     <div class="team-stats t-fx">
@@ -2710,7 +2735,7 @@ h1.headline .grad{
         <div class="orbit-core"><div><b>SZ</b><small>LEADER</small></div></div>
       </div>
     </div>
-    <div class="orbit-hint t-fx">hover to pause Ãƒâ€šÃ‚Â· tap a member to jump to their card</div>
+    <div class="orbit-hint t-fx">hover to pause · tap a member to jump to their card</div>
 
     <div class="team-grid" id="teamCardsGrid">
       <div class="team-loading" style="grid-column:1/-1;text-align:center;padding:60px 20px;font-family:var(--font-mono);font-size:13px;color:var(--muted);letter-spacing:0.08em;">Loading team...</div>
@@ -2729,8 +2754,8 @@ h1.headline .grad{
         <p class="lead">Have an interesting problem, ambitious project, or technical idea? Let's build it.</p>
         <div class="contact-links">
           <a href="surajzalke724@gmail.com">Email <span>surajzalke724@gmail.com</span></a>
-          <a href="https://github.com/" target="_blank" rel="noopener">GitHub <span>ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€</span></a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span>ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€</span></a>
+          <a href="https://github.com/" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
         </div>
       </div>
       <form class="reveal" id="contactForm" novalidate>
@@ -2755,7 +2780,7 @@ h1.headline .grad{
           <div class="err">Please enter a message.</div>
         </div>
         <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off">
-        <button type="submit" class="btn btn-primary" id="submitBtn">Transmit Message <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span></button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Transmit Message <span class="arrow">→</span></button>
         <div class="form-status" id="formStatus">Message transmitted. Suraj will get back to you soon.</div>
       </form>
     </div>
@@ -2767,7 +2792,7 @@ h1.headline .grad{
     <div class="foot-top">
       <div class="foot-brand">
         <h3>Suraj Zalke</h3>
-        <p>AI Developer ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Software Engineer ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Intelligent Systems Builder</p>
+        <p>AI Developer • Software Engineer • Intelligent Systems Builder</p>
       </div>
       <div class="foot-links">
         <a href="#work">Work</a>
@@ -2782,14 +2807,14 @@ h1.headline .grad{
       </div>
     </div>
     <div class="foot-bottom">
-      <span>Ãƒâ€šÃ‚Â© 2026 Suraj Zalke. Ideas are only the beginning. Systems make them real.</span>
+      <span>© 2026 Suraj Zalke. Ideas are only the beginning. Systems make them real.</span>
       <span class="st"><span class="d"></span>SYSTEM ONLINE</span>
-      <a href="./team-admin.html" title="Team Admin" style="color:var(--muted-2);font-size:11px;text-decoration:none;opacity:0.4;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.4'">ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬â„¢</a>
+      <a href="./team-admin.html" title="Team Admin" style="color:var(--muted-2);font-size:11px;text-decoration:none;opacity:0.4;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.4'">🔒</a>
     </div>
   </div>
 </footer>
 
-<button class="recruiter-toggle" id="recruiterToggle">ÃƒÂ¢Ã¢â‚¬â€Ã‚Â§ Recruiter View</button>
+<button class="recruiter-toggle" id="recruiterToggle">◧ Recruiter View</button>
 
 <!-- Certificate Modal -->
 <div class="cert-modal-overlay" id="certModal">
@@ -2800,7 +2825,7 @@ h1.headline .grad{
         <div class="cert-modal-date" id="certModalDate"></div>
       </div>
     </div>
-    <span class="cert-modal-close" onclick="closeCertModal()">ÃƒÂ¢Ã…â€œÃ¢â‚¬Â¢</span>
+    <span class="cert-modal-close" onclick="closeCertModal()">✕</span>
     <div class="cert-modal-content">
       <img id="certModalImage" src="" alt="Certificate" class="cert-modal-image">
     </div>
@@ -2905,7 +2930,7 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
     {id:'user',label:'User',x:8,y:44,desc:'The person interacting through voice, text or vision.'},
     {id:'voice',label:'Voice',x:24,y:10,desc:'Speech input captured and streamed for processing.'},
     {id:'text',label:'Text',x:24,y:78,desc:'Typed input parsed directly by the system.'},
-    {id:'vision',label:'Vision',x:8,y:78,desc:'Visual input ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â screens, images and OCR context.'},
+    {id:'vision',label:'Vision',x:8,y:78,desc:'Visual input — screens, images and OCR context.'},
     {id:'brain',label:'AI Brain',x:44,y:44,desc:'Core reasoning layer that interprets intent and context.'},
     {id:'memory',label:'Memory',x:44,y:10,desc:'Relevant context retained across the interaction.'},
     {id:'emotion',label:'Emotion',x:44,y:78,desc:'Signals used to adapt tone and response style.'},
@@ -2960,7 +2985,7 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
   Object.entries(nodeEls).forEach(([id,el])=>{
     el.addEventListener('mouseenter', ()=>{
       const n = nodes.find(n=>n.id===id);
-      desc.textContent = n.label+' ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â '+n.desc;
+      desc.textContent = n.label+' — '+n.desc;
       el.classList.add('active');
       svg.querySelectorAll('path').forEach(p=>{
         if(p.dataset.a===id||p.dataset.b===id) p.classList.add('active');
@@ -2984,7 +3009,7 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
     {n:'06',t:'OCR',d:'Extracting information from images/screens.',more:'Reads text out of screenshots and images so it can be acted on.'},
     {n:'07',t:'Automation',d:'Executing computer/system workflows.',more:'Carries out multi-step actions on the system on the user\'s behalf.'},
     {n:'08',t:'Agentic Planning',d:'Breaking complex tasks into steps.',more:'Decomposes an ambiguous request into an ordered, executable plan.'},
-    {n:'09',t:'Verification',d:'Checking whether an operation actually succeeded.',more:'Closes the loop ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â confirming an action worked rather than assuming it did.'},
+    {n:'09',t:'Verification',d:'Checking whether an operation actually succeeded.',more:'Closes the loop — confirming an action worked rather than assuming it did.'},
   ];
   const grid = document.getElementById('capGrid');
   caps.forEach(c=>{
@@ -3001,10 +3026,10 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
   const body = document.getElementById('consoleBody');
   const input = document.getElementById('consoleInput');
   const responses = {
-    'show architecture':'VOICE/TEXT INPUT ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ SPEECH PROCESSING ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ INTENT CLASSIFIER ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ SK BRAIN ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ AGENTIC PLANNER ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ TOOL ORCHESTRATION ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ ACTION EXECUTION ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ EXECUTION VERIFIER ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ RESPONSE VALIDATOR ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ OUTPUT.\nParallel systems: Memory, Emotion, Vision, Safety, Session State.',
+    'show architecture':'VOICE/TEXT INPUT → SPEECH PROCESSING → INTENT CLASSIFIER → SK BRAIN → AGENTIC PLANNER → TOOL ORCHESTRATION → ACTION EXECUTION → EXECUTION VERIFIER → RESPONSE VALIDATOR → OUTPUT.\nParallel systems: Memory, Emotion, Vision, Safety, Session State.',
     'explain planner':'The Agentic Planner takes a classified intent and breaks it into an ordered sequence of executable steps, choosing which tools or APIs each step requires before handing off to execution.',
-    'show capabilities':'Voice Ãƒâ€šÃ‚Â· Intelligence Ãƒâ€šÃ‚Â· Memory Ãƒâ€šÃ‚Â· Emotion Ãƒâ€šÃ‚Â· Vision Ãƒâ€šÃ‚Â· OCR Ãƒâ€šÃ‚Â· Automation Ãƒâ€šÃ‚Â· Agentic Planning Ãƒâ€šÃ‚Â· Verification.',
-    'analyze project':'SK AI Assistant ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â status: private / personal / experimental. A voice-driven assistant coordinating perception, planning, action and verification through a modular architecture.',
+    'show capabilities':'Voice · Intelligence · Memory · Emotion · Vision · OCR · Automation · Agentic Planning · Verification.',
+    'analyze project':'SK AI Assistant — status: private / personal / experimental. A voice-driven assistant coordinating perception, planning, action and verification through a modular architecture.',
     'help':'Available commands: show architecture, explain planner, show capabilities, analyze project.',
   };
   function runCmd(cmd){
@@ -3014,7 +3039,7 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
     body.appendChild(line);
     const out=document.createElement('div');
     out.className='out';
-    out.textContent = responses[cmd.trim().toLowerCase()] || "Command not recognized. This is a controlled demonstration ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â try: show architecture, explain planner, show capabilities, analyze project.";
+    out.textContent = responses[cmd.trim().toLowerCase()] || "Command not recognized. This is a controlled demonstration — try: show architecture, explain planner, show capabilities, analyze project.";
     body.appendChild(out);
     body.scrollTop = body.scrollHeight;
   }
@@ -3047,14 +3072,14 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
     {
       id:'msp', num:'03', title:'MSP College Advance', cat:['web','education','ai'], catLabel:'Education Platform',
       status:'LIVE', statusClass:'live',
-      desc:'An AI-based online quiz platform for JEE, NEET, CBSE and Olympiad prep ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AI-generated MCQs, real-time scoring, leaderboards and PDF result exports on a React + Firebase stack.',
+      desc:'An AI-based online quiz platform for JEE, NEET, CBSE and Olympiad prep — AI-generated MCQs, real-time scoring, leaderboards and PDF result exports on a React + Firebase stack.',
       tech:['React','Firebase','AI Quiz Generation','Leaderboards'],
       link:'https://mspcollage-advance.netlify.app/', linkLabel:'Visit Live Website'
     },
     {
       id:'omr', num:'04', title:'Intelligent OMR Automation', cat:['vision','automation'], catLabel:'Computer Vision',
       status:'IN DEVELOPMENT', statusClass:'priv',
-      desc:'A computer-vision pipeline that processes scanned OMR sheets ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â image processing, bubble detection, answer extraction and validation.',
+      desc:'A computer-vision pipeline that processes scanned OMR sheets — image processing, bubble detection, answer extraction and validation.',
       tech:['OpenCV','Python','Image Processing'],
       link:null, linkLabel:'In Development'
     },
@@ -3091,7 +3116,7 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
           <h3>${p.title}</h3>
           <p>${p.desc}</p>
           <div class="proj-tech">${p.tech.map(t=>`<span>${t}</span>`).join('')}</div>
-          ${p.link ? `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel} <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€</span></a>` : `<span class="proj-link" style="color:var(--muted-2);">${p.linkLabel}</span>`}
+          ${p.link ? `<a class="proj-link" href="${p.link}" target="_blank" rel="noopener">${p.linkLabel} <span class="arrow">↗</span></a>` : `<span class="proj-link" style="color:var(--muted-2);">${p.linkLabel}</span>`}
         </div>`;
       grid.appendChild(card);
     });
@@ -3156,10 +3181,10 @@ document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, 
 /* ================= PHILOSOPHY ================= */
 (function(){
   const stages = [
-    {n:'01',t:'Understand',d:'Get clear on the actual problem before writing any code ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â what the system needs to know and decide.'},
+    {n:'01',t:'Understand',d:'Get clear on the actual problem before writing any code — what the system needs to know and decide.'},
     {n:'02',t:'Architect',d:'Design a modular structure where each part has one clear responsibility.'},
     {n:'03',t:'Build',d:'Implement deliberately, favoring clarity and correctness over speed.'},
-    {n:'04',t:'Verify',d:'Confirm the system actually did what it was supposed to ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â never assume success.'},
+    {n:'04',t:'Verify',d:'Confirm the system actually did what it was supposed to — never assume success.'},
     {n:'05',t:'Evolve',d:'Treat the system as something that keeps improving, not a one-time deliverable.'},
   ];
   const list = document.getElementById('philList');
@@ -3220,9 +3245,9 @@ function downloadResume(){
   const resumeData = `
 SURAJ ZALKE
 AI Developer & Software Engineer
-ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â§ hello@surajzalke.dev | ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ¢â‚¬â€ github.com/surajzalke | ÃƒÂ°Ã…Â¸Ã¢â‚¬â„¢Ã‚Â¼ LinkedIn Profile
+📧 hello@surajzalke.dev | 🔗 github.com/surajzalke | 💼 LinkedIn Profile
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 PROFESSIONAL SUMMARY
 
@@ -3230,32 +3255,32 @@ Building intelligent systems that understand, reason, and act. Specialized in AI
 computer vision, automation, and full-stack development. Focused on system architecture, 
 verification layers, and graceful error handling.
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 EDUCATION
 
 Bachelor of Technology (B.Tech) | 2026 - Present
 Computer Science Engineering
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Specialized in embedded systems, signal processing, software development
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Building expertise in AI, computer vision, distributed automation systems
+• Specialized in embedded systems, signal processing, software development
+• Building expertise in AI, computer vision, distributed automation systems
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 PROFESSIONAL EXPERIENCE
 
 AI Developer & Automation Engineer | 2026 - Present
 Independent | Full-Stack AI Systems
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Designing end-to-end intelligent systems combining AI agents, computer vision, voice interfaces
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Leading architecture design from backend processing through frontend implementation
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Technologies: Python, AI Agents, LLM Integration, Computer Vision, Automation
+• Designing end-to-end intelligent systems combining AI agents, computer vision, voice interfaces
+• Leading architecture design from backend processing through frontend implementation
+• Technologies: Python, AI Agents, LLM Integration, Computer Vision, Automation
 
 Full-Stack Web Developer | 2025 - 2026
 React & Modern JavaScript Development
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Developed responsive, high-performance web applications using React and Next.js
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Focused on state management, API integration, performance optimization
-ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Technologies: React, Next.js, TypeScript, REST APIs, Firebase
+• Developed responsive, high-performance web applications using React and Next.js
+• Focused on state management, API integration, performance optimization
+• Technologies: React, Next.js, TypeScript, REST APIs, Firebase
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 TECHNICAL SKILLS
 
@@ -3265,7 +3290,7 @@ Web Development: React, Next.js, TypeScript, JavaScript, Three.js, Tailwind CSS
 Automation: PyAutoGUI, Workflow Automation, REST APIs, System Integration
 Tools: Git, GitHub, Linux, PyQt, Docker
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 KEY PROJECTS
 
@@ -3286,17 +3311,17 @@ Professional Portfolio (2026)
 Modern portfolio website with 3D animations, interactive diagrams, responsive design. 
 Technologies: React, Three.js, CSS Animations
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ACHIEVEMENTS
 
-ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Built and deployed multiple AI-powered automation systems for real-world workflows
-ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Developed computer vision solutions processing thousands of documents
-ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Created responsive applications serving hundreds of users
-ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Designed end-to-end intelligent systems with verification layers
-ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“ Demonstrated expertise in system architecture and implementation
+✓ Built and deployed multiple AI-powered automation systems for real-world workflows
+✓ Developed computer vision solutions processing thousands of documents
+✓ Created responsive applications serving hundreds of users
+✓ Designed end-to-end intelligent systems with verification layers
+✓ Demonstrated expertise in system architecture and implementation
 
-ÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚ÂÃƒÂ¢Ã¢â‚¬ÂÃ‚Â
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 `;
 
   // Create and download as PDF
@@ -3363,7 +3388,7 @@ ACHIEVEMENTS
   function showDownloadSuccess(){
     const btn = document.getElementById('downloadPdfBtn');
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<span>ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span> Downloaded!';
+    btn.innerHTML = '<span>✓</span> Downloaded!';
     btn.style.borderColor = 'var(--cyan)';
     btn.style.color = 'var(--cyan)';
     setTimeout(() => {
@@ -3440,15 +3465,15 @@ if (!window.html2canvas) {
 
     if(!valid){ 
       status.classList.remove('show');
-      status.textContent = 'ÃƒÂ¢Ã‚ÂÃ…â€™ Please fix the errors above';
+      status.textContent = '❌ Please fix the errors above';
       status.classList.add('show');
       return; 
     }
 
     // Disable button and show loading state
     submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span>ÃƒÂ¢Ã‚ÂÃ‚Â³</span> Sending...';
-    status.textContent = 'ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¤ Sending your message...';
+    submitBtn.innerHTML = '<span>⏳</span> Sending...';
+    status.textContent = '📤 Sending your message...';
     status.classList.add('show');
 
     try {
@@ -3474,28 +3499,28 @@ if (!window.html2canvas) {
       const result = await response.json();
 
       if (result.success) {
-        status.innerHTML = '<span>ÃƒÂ¢Ã…â€œÃ¢â‚¬Å“</span> Message sent successfully! Check your email for confirmation.';
+        status.innerHTML = '<span>✓</span> Message sent successfully! Check your email for confirmation.';
         status.classList.remove('invalid');
         form.reset();
-        submitBtn.innerHTML = '<span>ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¥</span> Transmit Message <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>';
+        submitBtn.innerHTML = '<span>📥</span> Transmit Message <span class="arrow">→</span>';
         submitBtn.disabled = false;
         
         // Reset after 5 seconds
         setTimeout(() => {
           status.classList.remove('show');
-          submitBtn.innerHTML = '<span>ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¥</span> Transmit Message <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>';
+          submitBtn.innerHTML = '<span>📥</span> Transmit Message <span class="arrow">→</span>';
         }, 5000);
       } else {
-        status.innerHTML = `<span>ÃƒÂ¢Ã…Â¡Ã‚Â </span> ${result.error || 'Failed to send message'}`;
+        status.innerHTML = `<span>⚠</span> ${result.error || 'Failed to send message'}`;
         status.classList.add('invalid');
-        submitBtn.innerHTML = '<span>ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¥</span> Transmit Message <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>';
+        submitBtn.innerHTML = '<span>📥</span> Transmit Message <span class="arrow">→</span>';
         submitBtn.disabled = false;
       }
     } catch (error) {
       console.error('Form submission error:', error);
-      status.innerHTML = '<span>ÃƒÂ¢Ã…Â¡Ã‚Â </span> Network error. Please check your connection and try again.';
+      status.innerHTML = '<span>⚠</span> Network error. Please check your connection and try again.';
       status.classList.add('invalid');
-      submitBtn.innerHTML = '<span>ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¥</span> Transmit Message <span class="arrow">ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢</span>';
+      submitBtn.innerHTML = '<span>📥</span> Transmit Message <span class="arrow">→</span>';
       submitBtn.disabled = false;
     }
   });
@@ -3505,7 +3530,7 @@ if (!window.html2canvas) {
 document.getElementById('recruiterToggle').addEventListener('click', ()=>{
   document.body.classList.toggle('recruiter');
   const on = document.body.classList.contains('recruiter');
-  document.getElementById('recruiterToggle').textContent = on ? 'ÃƒÂ¢Ã¢â‚¬â€Ã‚Â§ Full Experience' : 'ÃƒÂ¢Ã¢â‚¬â€Ã‚Â§ Recruiter View';
+  document.getElementById('recruiterToggle').textContent = on ? '◧ Full Experience' : '◧ Recruiter View';
 });
 
 /* ================= EASTER EGG ================= */
@@ -3530,7 +3555,7 @@ document.getElementById('recruiterToggle').addEventListener('click', ()=>{
   if(!el) return;
   const roles = ['AI Developer','Software Engineer','Intelligent Systems Builder','Automation Engineer'];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced){ el.textContent = roles.join(' ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ '); return; }
+  if(reduced){ el.textContent = roles.join(' • '); return; }
   let ri=0, ci=0, deleting=false;
   el.innerHTML = '<span id="typedText"></span><span class="cursor-blink"></span>';
   const typed = document.getElementById('typedText');
@@ -3596,11 +3621,11 @@ document.getElementById('recruiterToggle').addEventListener('click', ()=>{
 /* ================= JOURNEY GLASS SLIDESHOW ================= */
 (function(){
   const stages = [
-    {icon:'01', title:'Build', color:'rgba(84,230,255,.16)', desc:'Start by shipping something real ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the fastest way to learn what a system actually needs.'},
+    {icon:'01', title:'Build', color:'rgba(84,230,255,.16)', desc:'Start by shipping something real — the fastest way to learn what a system actually needs.'},
     {icon:'02', title:'Think', color:'rgba(63,124,255,.16)', desc:'Step back and question the approach. What is this system really trying to understand?'},
-    {icon:'03', title:'Engineer', color:'rgba(142,123,255,.18)', desc:'Turn the idea into a deliberate architecture ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â modular, verifiable, built to last.'},
+    {icon:'03', title:'Engineer', color:'rgba(142,123,255,.18)', desc:'Turn the idea into a deliberate architecture — modular, verifiable, built to last.'},
     {icon:'04', title:'Experiment', color:'rgba(84,230,255,.16)', desc:'Try the risky version. Prototype fast, break things safely, learn what actually works.'},
-    {icon:'05', title:'Automate', color:'rgba(63,124,255,.16)', desc:'Remove the repetitive parts so the system ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â and its builder ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â can move faster.'},
+    {icon:'05', title:'Automate', color:'rgba(63,124,255,.16)', desc:'Remove the repetitive parts so the system — and its builder — can move faster.'},
     {icon:'06', title:'Evolve', color:'rgba(142,123,255,.18)', desc:'Nothing ships finished. Every system keeps improving with what was just learned.'},
   ];
   const track = document.getElementById('slideTrack');
@@ -3847,7 +3872,7 @@ document.getElementById('recruiterToggle').addEventListener('click', ()=>{
   init();
   if(!reduced) draw();
 })();
-/* ================= SK CORE ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dedicated 3D model widget ================= */
+/* ================= SK CORE — dedicated 3D model widget ================= */
 (function(){
   const canvas = document.getElementById('sk-core-canvas');
   if(!canvas || !window.THREE) return;
@@ -3931,7 +3956,7 @@ document.getElementById('recruiterToggle').addEventListener('click', ()=>{
   window.addEventListener('resize', fit);
 })();
 
-/* ================= TECH ORB ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â dedicated 3D model widget ================= */
+/* ================= TECH ORB — dedicated 3D model widget ================= */
 (function(){
   const canvas = document.getElementById('tech-orb-canvas');
   if(!canvas || !window.THREE) return;
@@ -4347,7 +4372,7 @@ document.addEventListener('DOMContentLoaded', function(){
             '<div class="team-member-name">' + esc(m.name) + '</div>' +
             '<div class="team-college">' + esc(m.college) + '</div>' +
             (skillChips ? '<div class="team-chips" style="--k:' + idx + '">' + skillChips + '</div>' : '') +
-            '<a href="' + esc(m.url) + '" target="_blank" rel="noopener" class="btn-portfolio" style="--c1:' + color1 + '">View Portfolio <span>ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â€</span></a>' +
+            '<a href="' + esc(m.url) + '" target="_blank" rel="noopener" class="btn-portfolio" style="--c1:' + color1 + '">View Portfolio <span>↗</span></a>' +
           '</div>' +
         '</div>';
 
@@ -4391,6 +4416,38 @@ document.addEventListener('DOMContentLoaded', function(){
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;font-family:var(--font-mono);font-size:12px;color:#ff7a7a;">Could not load team data.</div>';
     }
   });
+})();
+</script>
+<script>
+(function(){
+  if(sessionStorage.getItem('sz_install_seen')) return;
+  var ov=document.getElementById('install-overlay');
+  var bar=document.getElementById('install-bar');
+  var linesEl=document.getElementById('install-lines');
+  var titleEl=document.getElementById('install-title');
+  var skipBtn=document.getElementById('install-skip');
+  if(!ov) return;
+  var steps=[
+    {t:'LOADING AI SYSTEMS...',pct:18,delay:0},
+    {t:'LOADING PROJECT DATABASE...',pct:38,delay:380},
+    {t:'LOADING CREATIVE ENGINE...',pct:58,delay:760},
+    {t:'MOUNTING INTERFACE...',pct:76,delay:1140},
+    {t:'RUNNING VERIFICATION...',pct:90,delay:1500},
+    {t:'SYSTEM ONLINE',pct:100,delay:1860,ok:true}
+  ];
+  function dismiss(){ov.classList.add('hide');sessionStorage.setItem('sz_install_seen','1');}
+  skipBtn.addEventListener('click',dismiss);
+  steps.forEach(function(s){
+    setTimeout(function(){
+      bar.style.width=s.pct+'%';
+      if(s.ok) titleEl.textContent='SYSTEM ONLINE';
+      var line=document.createElement('div');
+      line.className='install-line'+(s.ok?' ok':'');
+      line.textContent='> '+s.t;
+      linesEl.appendChild(line);
+    },s.delay);
+  });
+  setTimeout(dismiss,2600);
 })();
 </script>
 </body>
