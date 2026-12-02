@@ -1311,21 +1311,128 @@ h1.headline .grad{
 /* ---------- hero motion UI reveal ---------- */
 .hero-status,.hero-sub,.hero-desc,.hero-actions{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease;}
 .hero-status.in,.hero-sub.in,.hero-desc.in,.hero-actions.in{opacity:1;transform:translateY(0);}
-#install-overlay{position:fixed;inset:0;z-index:9000;background:#05070a;display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease;}
+/* ── SYSTEM INSTALL OVERLAY ── */
+#install-overlay{
+  position:fixed;inset:0;z-index:9500;
+  background:#05070a;
+  display:flex;align-items:center;justify-content:center;
+  opacity:1;visibility:visible;
+  transition:opacity .8s cubic-bezier(.4,0,.2,1), visibility .8s;
+}
 #install-overlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
-.install-inner{width:min(480px,90vw);display:flex;flex-direction:column;align-items:center;gap:20px;font-family:var(--font-mono);}
-.install-logo{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;}
-.install-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);display:inline-block;animation:installPulse 1s ease-in-out infinite;}
-@keyframes installPulse{0%,100%{transform:scale(1);opacity:.7;}50%{transform:scale(1.4);opacity:1;}}
-.install-title{font-size:11px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;}
-.install-bar-wrap{width:100%;height:2px;background:rgba(148,168,190,.14);border-radius:2px;overflow:hidden;}
-.install-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:2px;transition:width .12s linear;}
-.install-lines{width:100%;min-height:80px;font-size:11px;line-height:1.9;color:var(--muted);letter-spacing:.06em;}
-.install-line{opacity:0;animation:installFade .3s forwards;}
-.install-line.ok{color:var(--cyan);}
-@keyframes installFade{to{opacity:1;}}
-.install-skip{font-family:var(--font-mono);font-size:10px;letter-spacing:.15em;color:var(--muted-2);border:1px solid var(--line);padding:7px 16px;border-radius:20px;background:none;cursor:pointer;transition:color .2s,border-color .2s;}
-.install-skip:hover{color:var(--cyan);border-color:var(--cyan);}
+.inst-bg{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.inst-bg::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(84,230,255,.07), transparent 70%);
+  animation:instGlow 3s ease-in-out infinite alternate;
+}
+.inst-bg::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(84,230,255,.018) 40px,rgba(84,230,255,.018) 41px);
+  animation:instScan 8s linear infinite;
+}
+@keyframes instGlow{from{opacity:.5;}to{opacity:1;}}
+@keyframes instScan{from{background-position:0 0;}to{background-position:0 -800px;}}
+.inst-wrap{
+  position:relative;z-index:1;
+  width:min(520px,88vw);
+  display:flex;flex-direction:column;align-items:center;
+  gap:0;
+  animation:instFadeIn .5s ease both;
+}
+@keyframes instFadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.inst-core{
+  width:72px;height:72px;border-radius:50%;
+  border:1px solid rgba(84,230,255,.4);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;margin-bottom:28px;
+  box-shadow:0 0 40px rgba(84,230,255,.12), inset 0 0 20px rgba(84,230,255,.06);
+}
+.inst-core::before{
+  content:'';position:absolute;inset:-8px;border-radius:50%;
+  border:1px solid rgba(84,230,255,.15);
+  animation:instRing1 2.4s linear infinite;
+}
+.inst-core::after{
+  content:'';position:absolute;inset:-16px;border-radius:50%;
+  border:1px dashed rgba(84,230,255,.08);
+  animation:instRing1 4s linear infinite reverse;
+}
+@keyframes instRing1{to{transform:rotate(360deg);}}
+.inst-core-dot{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 20px var(--cyan), 0 0 40px rgba(84,230,255,.4);
+  animation:instCorePulse 1.4s ease-in-out infinite;
+}
+@keyframes instCorePulse{0%,100%{transform:scale(.85);opacity:.7;}50%{transform:scale(1.15);opacity:1;}}
+.inst-logo{
+  font-family:var(--font-display);font-size:13px;font-weight:700;
+  letter-spacing:.28em;color:var(--muted);text-transform:uppercase;
+  margin-bottom:6px;
+}
+.inst-title{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;
+  color:var(--cyan);text-transform:uppercase;margin-bottom:28px;
+  min-height:16px;
+}
+.inst-bar-wrap{
+  width:100%;height:1px;background:rgba(148,168,190,.12);
+  margin-bottom:4px;position:relative;overflow:visible;
+}
+.inst-bar{
+  height:1px;width:0%;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  transition:width .25s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.inst-bar::after{
+  content:'';position:absolute;right:-1px;top:-2px;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 10px var(--cyan);
+  opacity:0;transition:opacity .2s;
+}
+.inst-bar.active::after{opacity:1;}
+.inst-pct{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;
+  color:var(--muted-2);text-align:right;width:100%;margin-bottom:20px;
+  transition:color .3s;
+}
+.inst-lines{
+  width:100%;font-family:var(--font-mono);font-size:11px;
+  line-height:1;color:var(--muted);letter-spacing:.05em;
+  display:flex;flex-direction:column;gap:9px;
+  min-height:110px;margin-bottom:28px;
+}
+.inst-line{
+  display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translateX(-8px);
+  transition:opacity .3s ease, transform .3s ease;
+}
+.inst-line.show{opacity:1;transform:translateX(0);}
+.inst-line-dot{
+  width:5px;height:5px;border-radius:50%;flex-shrink:0;
+  background:var(--muted-2);transition:background .3s, box-shadow .3s;
+}
+.inst-line.ok .inst-line-dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+.inst-line.ok .inst-line-text{color:var(--cyan);}
+.inst-line-text{flex:1;}
+.inst-line-check{font-size:10px;color:var(--cyan);opacity:0;transition:opacity .3s;}
+.inst-line.ok .inst-line-check{opacity:1;}
+.inst-skip{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;
+  color:rgba(92,102,116,.5);border:1px solid rgba(92,102,116,.2);
+  padding:6px 18px;border-radius:20px;background:none;cursor:pointer;
+  transition:color .25s,border-color .25s;text-transform:uppercase;
+}
+.inst-skip:hover{color:var(--muted);border-color:rgba(148,168,190,.3);}
+.inst-corner{position:absolute;width:12px;height:12px;border-color:rgba(84,230,255,.25);border-style:solid;}
+.inst-corner.tl{top:0;left:0;border-width:1px 0 0 1px;}
+.inst-corner.tr{top:0;right:0;border-width:1px 1px 0 0;}
+.inst-corner.bl{bottom:0;left:0;border-width:0 0 1px 1px;}
+.inst-corner.br{bottom:0;right:0;border-width:0 1px 1px 0;}
 </style>
 </head>
 <body>
@@ -1333,12 +1440,19 @@ h1.headline .grad{
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-bar"></div>
 <div id="install-overlay">
-  <div class="install-inner">
-    <div class="install-logo"><span class="install-dot"></span>SZ</div>
-    <div class="install-title" id="install-title">INITIALIZING SYSTEM</div>
-    <div class="install-bar-wrap"><div class="install-bar" id="install-bar"></div></div>
-    <div class="install-lines" id="install-lines"></div>
-    <button class="install-skip" id="install-skip">SKIP →</button>
+  <div class="inst-bg"></div>
+  <div class="inst-wrap">
+    <span class="inst-corner tl"></span>
+    <span class="inst-corner tr"></span>
+    <span class="inst-corner bl"></span>
+    <span class="inst-corner br"></span>
+    <div class="inst-core"><div class="inst-core-dot"></div></div>
+    <div class="inst-logo">SURAJ ZALKE</div>
+    <div class="inst-title" id="inst-title">INITIALIZING SYSTEM</div>
+    <div class="inst-bar-wrap"><div class="inst-bar" id="inst-bar"></div></div>
+    <div class="inst-pct" id="inst-pct">0%</div>
+    <div class="inst-lines" id="inst-lines"></div>
+    <button class="inst-skip" id="inst-skip">SKIP</button>
   </div>
 </div>
 
@@ -4419,35 +4533,88 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script>
+// ── SYSTEM INSTALL ANIMATION ──
 (function(){
-  if(sessionStorage.getItem('sz_install_seen')) return;
-  var ov=document.getElementById('install-overlay');
-  var bar=document.getElementById('install-bar');
-  var linesEl=document.getElementById('install-lines');
-  var titleEl=document.getElementById('install-title');
-  var skipBtn=document.getElementById('install-skip');
-  if(!ov) return;
-  var steps=[
-    {t:'LOADING AI SYSTEMS...',pct:18,delay:0},
-    {t:'LOADING PROJECT DATABASE...',pct:38,delay:380},
-    {t:'LOADING CREATIVE ENGINE...',pct:58,delay:760},
-    {t:'MOUNTING INTERFACE...',pct:76,delay:1140},
-    {t:'RUNNING VERIFICATION...',pct:90,delay:1500},
-    {t:'SYSTEM ONLINE',pct:100,delay:1860,ok:true}
-  ];
-  function dismiss(){ov.classList.add('hide');sessionStorage.setItem('sz_install_seen','1');}
-  skipBtn.addEventListener('click',dismiss);
-  steps.forEach(function(s){
-    setTimeout(function(){
-      bar.style.width=s.pct+'%';
-      if(s.ok) titleEl.textContent='SYSTEM ONLINE';
-      var line=document.createElement('div');
-      line.className='install-line'+(s.ok?' ok':'');
-      line.textContent='> '+s.t;
-      linesEl.appendChild(line);
-    },s.delay);
-  });
-  setTimeout(dismiss,2600);
+  function runInstall(){
+    // Clear stale key so animation always plays fresh on hard reload
+    // but skip if same session tab already saw it
+    if(sessionStorage.getItem('sz_install_seen')==='1') return;
+
+    var ov      = document.getElementById('install-overlay');
+    var bar     = document.getElementById('inst-bar');
+    var pctEl   = document.getElementById('inst-pct');
+    var linesEl = document.getElementById('inst-lines');
+    var titleEl = document.getElementById('inst-title');
+    var skipBtn = document.getElementById('inst-skip');
+    if(!ov || !bar) return;
+
+    var steps = [
+      {t:'LOADING AI SYSTEMS',       pct:16,  delay:200},
+      {t:'LOADING PROJECT DATABASE', pct:34,  delay:600},
+      {t:'LOADING CREATIVE ENGINE',  pct:52,  delay:1000},
+      {t:'MOUNTING INTERFACE',       pct:70,  delay:1400},
+      {t:'RUNNING VERIFICATION',     pct:88,  delay:1800},
+      {t:'SYSTEM ONLINE',            pct:100, delay:2200, ok:true}
+    ];
+
+    function dismiss(){
+      ov.classList.add('hide');
+      sessionStorage.setItem('sz_install_seen','1');
+    }
+
+    skipBtn.addEventListener('click', dismiss);
+
+    // Animate progress smoothly
+    var currentPct = 0;
+    function animateTo(target){
+      if(currentPct >= target) return;
+      currentPct++;
+      bar.style.width = currentPct + '%';
+      pctEl.textContent = currentPct + '%';
+      if(currentPct < target) setTimeout(function(){ animateTo(target); }, 12);
+    }
+
+    steps.forEach(function(s){
+      setTimeout(function(){
+        // Animate bar
+        bar.classList.add('active');
+        animateTo(s.pct);
+
+        // Update title on final step
+        if(s.ok && titleEl) titleEl.textContent = 'SYSTEM ONLINE';
+
+        // Add log line
+        var line = document.createElement('div');
+        line.className = 'inst-line' + (s.ok ? ' ok' : '');
+        line.innerHTML =
+          '<span class="inst-line-dot"></span>' +
+          '<span class="inst-line-text">' + s.t + (s.ok ? '' : '...') + '</span>' +
+          '<span class="inst-line-check">' + (s.ok ? '✓' : '') + '</span>';
+        linesEl.appendChild(line);
+        // Trigger transition
+        requestAnimationFrame(function(){
+          requestAnimationFrame(function(){ line.classList.add('show'); });
+        });
+
+        // Mark previous line ok
+        var prev = linesEl.children[linesEl.children.length - 2];
+        if(prev && !prev.classList.contains('ok')){
+          prev.classList.add('ok');
+          var prevCheck = prev.querySelector('.inst-line-check');
+          if(prevCheck) prevCheck.textContent = '✓';
+        }
+      }, s.delay);
+    });
+
+    // Auto dismiss after last step + short pause
+    setTimeout(dismiss, 3200);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', runInstall);
+  } else {
+    runInstall();
+  }
 })();
 </script>
 </body>
