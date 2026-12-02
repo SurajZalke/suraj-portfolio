@@ -103,8 +103,75 @@ nav.scrolled{background:rgba(5,7,10,0.82);backdrop-filter:blur(14px);border-colo
 
 /* ---------- hero ---------- */
 #hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:80px;overflow:hidden;}
-#hero-canvas{position:absolute;inset:0;z-index:0;}
-.hero-inner{position:relative;z-index:2;width:100%;}
+
+/* ── Hero video background ── */
+#hero-video-wrap{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+}
+#hero-video-wrap video{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  opacity:0;
+  transform:scale(1.06);
+  transition:opacity 1.8s ease, transform 8s ease;
+  will-change:transform,opacity;
+}
+#hero-video-wrap video.loaded{
+  opacity:1;
+  transform:scale(1.0);
+}
+/* Dark cinematic overlay — gradient from bottom-up + vignette */
+#hero-video-wrap::after{
+  content:'';
+  position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,
+      rgba(5,7,10,.55) 0%,
+      rgba(5,7,10,.2)  40%,
+      rgba(5,7,10,.2)  60%,
+      rgba(5,7,10,.92) 100%
+    ),
+    radial-gradient(ellipse 100% 100% at 50% 50%,
+      transparent 30%,
+      rgba(5,7,10,.6) 100%
+    );
+  pointer-events:none;
+  z-index:1;
+}
+/* Animated scan-line shimmer over video */
+#hero-video-wrap::before{
+  content:'';
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(5,7,10,.08) 2px,
+    rgba(5,7,10,.08) 4px
+  );
+  animation:heroScanMove 12s linear infinite;
+  opacity:.5;
+}
+@keyframes heroScanMove{
+  from{background-position:0 0;}
+  to{background-position:0 -200px;}
+}
+/* Cyan tint overlay — subtle brand colour wash */
+#hero-video-tint{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,
+    rgba(84,230,255,.06) 0%,
+    transparent 70%
+  );
+  animation:heroTintPulse 6s ease-in-out infinite alternate;
+}
+@keyframes heroTintPulse{
+  from{opacity:.6;}
+  to{opacity:1;}
+}
+
+#hero-canvas{position:absolute;inset:0;z-index:3;}
+.hero-inner{position:relative;z-index:4;width:100%;}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:20px;text-align:center;}
 .hero-status{font-family:var(--font-mono);font-size:12px;color:var(--cyan);letter-spacing:.15em;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;}
 .hero-status .d{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 2s infinite;}
@@ -122,7 +189,7 @@ h1.headline .grad{background:linear-gradient(90deg,var(--cyan),var(--blue) 55%,v
 .btn .arrow{transition:transform .25s;}
 .btn:hover .arrow{transform:translateX(4px);}
 
-.hero-panels{position:absolute;inset:0;pointer-events:none;z-index:1;}
+.hero-panels{position:absolute;inset:0;pointer-events:none;z-index:4;}
 .sys-panel{position:absolute;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);background:rgba(11,15,22,0.5);backdrop-filter:blur(6px);padding:9px 13px;border-radius:2px;display:none;}
 .sys-panel b{display:block;color:var(--text);font-size:11px;margin-bottom:3px;}
 .sys-panel .ok{color:var(--cyan);}
@@ -560,7 +627,7 @@ footer{border-top:1px solid var(--line);padding:60px 0 34px;}
 .cert-clickable::after{content:"🔍";position:absolute;bottom:12px;right:12px;font-size:24px;opacity:0;transition:all .3s cubic-bezier(.2,.7,.2,1);background:rgba(84,230,255,.15);width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--cyan);}
 .cert-clickable:hover::after{opacity:1;transform:scale(1.2);}
 
-body.recruiter #hero-canvas,body.recruiter .hero-panels{display:none;}
+body.recruiter #hero-canvas,body.recruiter .hero-panels,body.recruiter #hero-video-wrap{display:none;}
 body.recruiter .reveal{opacity:1!important;transform:none!important;}
 
 /* ---------- glass tabs ---------- */
@@ -1494,6 +1561,12 @@ h1.headline .grad{
 
 <!-- HERO -->
 <section id="hero">
+  <div id="hero-video-wrap">
+    <video id="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="hero-bg.mp4" type="video/mp4">
+    </video>
+    <div id="hero-video-tint"></div>
+  </div>
   <canvas id="hero-canvas"></canvas>
   <div class="hero-panels">
     <div class="sys-panel" id="p1"><b>AI CORE</b><span class="ok">ONLINE</span></div>
@@ -4533,6 +4606,34 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script>
+// ── Hero video background ──
+(function(){
+  var vid = document.getElementById('hero-video');
+  if(!vid) return;
+  // Respect reduced motion — pause video if user prefers
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced){ vid.pause(); vid.style.display='none'; return; }
+  // Fade in once enough data is loaded
+  function onReady(){
+    vid.classList.add('loaded');
+    vid.play().catch(function(){});
+  }
+  if(vid.readyState >= 3){
+    onReady();
+  } else {
+    vid.addEventListener('canplaythrough', onReady, {once:true});
+    vid.addEventListener('loadeddata', onReady, {once:true});
+  }
+  // Subtle parallax on scroll
+  window.addEventListener('scroll', function(){
+    var sy = window.scrollY;
+    var maxH = window.innerHeight;
+    if(sy > maxH) return;
+    var pct = sy / maxH;
+    vid.style.transform = 'scale(1.0) translateY(' + (pct * 8) + '%)';
+  }, {passive:true});
+})();
+
 // ── SYSTEM INSTALL ANIMATION ──
 (function(){
   function runInstall(){
