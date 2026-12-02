@@ -106,7 +106,7 @@ nav.scrolled{background:rgba(5,7,10,0.82);backdrop-filter:blur(14px);border-colo
 
 /* ── Section video backgrounds ── */
 .section-video-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
-.section-video-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 2.5s ease;will-change:opacity;}
+.section-video-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1.5s ease;will-change:opacity;}
 .section-video-bg video.sv-loaded{opacity:1;}
 .section-video-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,7,10,.92) 0%,rgba(5,7,10,.78) 50%,rgba(5,7,10,.94) 100%),radial-gradient(ellipse 100% 100% at 50% 50%,transparent 20%,rgba(5,7,10,.5) 100%);}
 .section-video-bg::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(5,7,10,.05) 3px,rgba(5,7,10,.05) 4px);opacity:.35;}
@@ -120,14 +120,10 @@ nav.scrolled{background:rgba(5,7,10,0.82);backdrop-filter:blur(14px);border-colo
 #hero-video-wrap video{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center;
-  opacity:0;
-  transform:scale(1.06);
-  transition:opacity 1.8s ease, transform 8s ease;
-  will-change:transform,opacity;
-}
-#hero-video-wrap video.loaded{
   opacity:1;
-  transform:scale(1.0);
+  transform:scale(1.06);
+  transition:transform 8s ease;
+  will-change:transform;
 }
 /* Dark cinematic overlay — gradient from bottom-up + vignette */
 #hero-video-wrap::after{
@@ -4620,117 +4616,113 @@ document.addEventListener('DOMContentLoaded', function(){
   var vid = document.getElementById('hero-video');
   if(!vid) return;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced){ vid.pause(); vid.style.display='none'; return; }
+  if(reduced){ vid.style.display='none'; return; }
   vid.muted = true;
   vid.loop = true;
   vid.playsInline = true;
-  function onReady(){
-    vid.classList.add('loaded');
+  vid.volume = 0;
+  // Force play — keep retrying until it works
+  function tryPlay(){
+    vid.muted = true;
     var p = vid.play();
-    if(p && p.catch) p.catch(function(){});
+    if(p) p.catch(function(){ setTimeout(tryPlay, 1000); });
   }
-  if(vid.readyState >= 2){ onReady(); }
-  else {
-    vid.addEventListener('canplay', onReady, {once:true});
-    vid.addEventListener('loadeddata', onReady, {once:true});
-    // Fallback — if nothing fires in 3s just try to play
-    setTimeout(function(){ if(!vid.classList.contains('loaded')){ onReady(); } }, 3000);
-  }
-  // Ensure video keeps playing if tab regains focus
-  document.addEventListener('visibilitychange', function(){
-    if(!document.hidden && vid.paused){
-      var p = vid.play();
-      if(p && p.catch) p.catch(function(){});
-    }
+  tryPlay();
+  vid.addEventListener('pause', function(){
+    if(!document.hidden) setTimeout(tryPlay, 500);
   });
-  // Subtle parallax on scroll
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden) tryPlay();
+  });
+  // Parallax
   window.addEventListener('scroll', function(){
     var sy = window.scrollY;
     if(sy > window.innerHeight) return;
-    vid.style.transform = 'scale(1.04) translateY(' + (sy / window.innerHeight * 6) + '%)';
-  }, {passive:true});
+    vid.style.transform = 'scale(1.06) translateY('+( sy / window.innerHeight * 5)+'%)';
+  },{passive:true});
 })();
 
-// ── Section video backgrounds (Pexels free CDN) ──
+// ── Section video backgrounds ──
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced) return;
 
-  // Free Pexels video URLs — dark/tech themed, matched to each section
+  // Mixkit free stock videos — allow cross-origin embedding
   var sectionVideos = {
-    'journey':      'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
-    'mindset':      'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
-    'diagram':      'https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4',
-    'sk':           'https://videos.pexels.com/video-files/3130284/3130284-uhd_2560_1440_25fps.mp4',
-    'work':         'https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4',
-    'stack':        'https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4',
-    'philosophy':   'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
-    'lab':          'https://videos.pexels.com/video-files/3130284/3130284-uhd_2560_1440_25fps.mp4',
-    'about':        'https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4',
-    'certifications':'https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4',
-    'partner':      'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
-    'team':         'https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4',
-    'contact':      'https://videos.pexels.com/video-files/3130284/3130284-uhd_2560_1440_25fps.mp4'
+    'journey':       'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-circuit-board-27430-large.mp4',
+    'mindset':       'https://assets.mixkit.co/videos/preview/mixkit-abstract-digital-tunnel-of-blue-light-5765-large.mp4',
+    'diagram':       'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-devices-99786-large.mp4',
+    'sk':            'https://assets.mixkit.co/videos/preview/mixkit-blue-and-purple-abstract-background-with-particles-25869-large.mp4',
+    'work':          'https://assets.mixkit.co/videos/preview/mixkit-hands-writing-code-on-a-laptop-574-large.mp4',
+    'stack':         'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-a-circuit-board-27430-large.mp4',
+    'philosophy':    'https://assets.mixkit.co/videos/preview/mixkit-abstract-digital-tunnel-of-blue-light-5765-large.mp4',
+    'lab':           'https://assets.mixkit.co/videos/preview/mixkit-blue-and-purple-abstract-background-with-particles-25869-large.mp4',
+    'about':         'https://assets.mixkit.co/videos/preview/mixkit-developer-working-on-code-in-the-dark-25154-large.mp4',
+    'certifications':'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-futuristic-devices-99786-large.mp4',
+    'partner':       'https://assets.mixkit.co/videos/preview/mixkit-blue-and-purple-abstract-background-with-particles-25869-large.mp4',
+    'team':          'https://assets.mixkit.co/videos/preview/mixkit-developer-working-on-code-in-the-dark-25154-large.mp4',
+    'contact':       'https://assets.mixkit.co/videos/preview/mixkit-abstract-digital-tunnel-of-blue-light-5765-large.mp4'
   };
 
-  // Inject video backgrounds lazily using IntersectionObserver
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(!entry.isIntersecting) return;
-      var sec = entry.target;
-      var id = sec.id;
-      var url = sectionVideos[id];
-      if(!url) return;
-      // Already injected?
-      if(sec.querySelector('.section-video-bg')) return;
+  function injectVideo(sec){
+    if(sec.querySelector('.section-video-bg')) return;
+    var url = sectionVideos[sec.id];
+    if(!url) return;
 
-      var wrap = document.createElement('div');
-      wrap.className = 'section-video-bg';
+    var wrap = document.createElement('div');
+    wrap.className = 'section-video-bg';
 
-      var vid = document.createElement('video');
+    var vid = document.createElement('video');
+    vid.muted = true;
+    vid.loop = true;
+    vid.playsInline = true;
+    vid.autoplay = true;
+    vid.setAttribute('aria-hidden','true');
+    vid.setAttribute('preload','auto');
+    vid.crossOrigin = 'anonymous';
+
+    var src = document.createElement('source');
+    src.src = url;
+    src.type = 'video/mp4';
+    vid.appendChild(src);
+    wrap.appendChild(vid);
+    sec.insertBefore(wrap, sec.firstChild);
+
+    function tryPlay(){
       vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      vid.setAttribute('aria-hidden','true');
-      vid.setAttribute('preload','none');
-
-      var src = document.createElement('source');
-      src.src = url;
-      src.type = 'video/mp4';
-      vid.appendChild(src);
-      wrap.appendChild(vid);
-
-      // Insert as first child of section
-      sec.insertBefore(wrap, sec.firstChild);
-
-      // Load and play
-      vid.load();
-      function tryPlay(){
+      var p = vid.play();
+      if(p) p.then(function(){
         vid.classList.add('sv-loaded');
-        var p = vid.play();
-        if(p && p.catch) p.catch(function(){});
-      }
-      if(vid.readyState >= 2){ tryPlay(); }
-      else {
-        vid.addEventListener('canplay', tryPlay, {once:true});
-        vid.addEventListener('loadeddata', tryPlay, {once:true});
-        setTimeout(function(){ if(!vid.classList.contains('sv-loaded')) tryPlay(); }, 4000);
-      }
-
-      // Keep playing on visibility change
-      document.addEventListener('visibilitychange', function(){
-        if(!document.hidden && vid.paused){
-          var p = vid.play();
-          if(p && p.catch) p.catch(function(){});
-        }
+      }).catch(function(e){
+        // Autoplay blocked — still show via opacity on load
+        vid.classList.add('sv-loaded');
       });
+    }
 
-      io.unobserve(sec);
+    vid.addEventListener('loadeddata', function(){ tryPlay(); }, {once:true});
+    vid.addEventListener('canplay', function(){ tryPlay(); }, {once:true});
+    vid.load();
+    setTimeout(function(){
+      if(!vid.classList.contains('sv-loaded')){
+        vid.classList.add('sv-loaded');
+        tryPlay();
+      }
+    }, 3000);
+
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && vid.paused){ vid.muted=true; vid.play().catch(function(){}); }
     });
-  }, {threshold: 0.05, rootMargin: '200px'});
+  }
+
+  // Lazy inject using IntersectionObserver
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ injectVideo(e.target); obs.unobserve(e.target); }
+    });
+  },{rootMargin:'300px', threshold:0});
 
   document.querySelectorAll('section.section').forEach(function(sec){
-    if(sectionVideos[sec.id]) io.observe(sec);
+    if(sectionVideos[sec.id]) obs.observe(sec);
   });
 })();
 
