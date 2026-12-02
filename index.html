@@ -1439,7 +1439,7 @@ h1.headline .grad{
 
 <!-- SCROLL PROGRESS BAR -->
 <div id="scroll-bar"></div>
-<div id="install-overlay">
+<div id="install-overlay" style="display:none">
   <div class="inst-bg"></div>
   <div class="inst-wrap">
     <span class="inst-corner tl"></span>
@@ -4536,54 +4536,78 @@ document.addEventListener('DOMContentLoaded', function(){
 // ── SYSTEM INSTALL ANIMATION ──
 (function(){
   function runInstall(){
-    // Clear stale key so animation always plays fresh on hard reload
-    // but skip if same session tab already saw it
-    if(sessionStorage.getItem('sz_install_seen')==='1') return;
-
     var ov      = document.getElementById('install-overlay');
     var bar     = document.getElementById('inst-bar');
     var pctEl   = document.getElementById('inst-pct');
     var linesEl = document.getElementById('inst-lines');
     var titleEl = document.getElementById('inst-title');
     var skipBtn = document.getElementById('inst-skip');
-    if(!ov || !bar) return;
 
-    var steps = [
-      {t:'LOADING AI SYSTEMS',       pct:16,  delay:200},
-      {t:'LOADING PROJECT DATABASE', pct:34,  delay:600},
-      {t:'LOADING CREATIVE ENGINE',  pct:52,  delay:1000},
-      {t:'MOUNTING INTERFACE',       pct:70,  delay:1400},
-      {t:'RUNNING VERIFICATION',     pct:88,  delay:1800},
-      {t:'SYSTEM ONLINE',            pct:100, delay:2200, ok:true}
-    ];
+    // If overlay element missing, bail silently
+    if(!ov) return;
 
+    // Check if already seen this session — hide overlay and exit
+    if(sessionStorage.getItem('sz_install_seen') === '1'){
+      ov.style.display = 'none';
+      return;
+    }
+
+    // Show overlay
+    ov.style.display = 'flex';
+
+    if(!bar || !pctEl || !linesEl || !titleEl || !skipBtn){
+      // Elements missing — just dismiss immediately
+      ov.style.display = 'none';
+      sessionStorage.setItem('sz_install_seen','1');
+      return;
+    }
+
+    var dismissed = false;
     function dismiss(){
+      if(dismissed) return;
+      dismissed = true;
       ov.classList.add('hide');
       sessionStorage.setItem('sz_install_seen','1');
+      // Fully remove after transition
+      setTimeout(function(){ ov.style.display = 'none'; }, 900);
     }
 
     skipBtn.addEventListener('click', dismiss);
+    // Also dismiss on Escape key
+    document.addEventListener('keydown', function handler(e){
+      if(e.key === 'Escape'){ dismiss(); document.removeEventListener('keydown', handler); }
+    });
 
-    // Animate progress smoothly
+    var steps = [
+      {t:'LOADING AI SYSTEMS',       pct:16,  delay:300},
+      {t:'LOADING PROJECT DATABASE', pct:34,  delay:700},
+      {t:'LOADING CREATIVE ENGINE',  pct:52,  delay:1100},
+      {t:'MOUNTING INTERFACE',       pct:70,  delay:1500},
+      {t:'RUNNING VERIFICATION',     pct:88,  delay:1900},
+      {t:'SYSTEM ONLINE',            pct:100, delay:2300, ok:true}
+    ];
+
+    // Smooth progress animation
     var currentPct = 0;
+    var animTimer = null;
     function animateTo(target){
+      clearTimeout(animTimer);
       if(currentPct >= target) return;
       currentPct++;
       bar.style.width = currentPct + '%';
       pctEl.textContent = currentPct + '%';
-      if(currentPct < target) setTimeout(function(){ animateTo(target); }, 12);
+      if(currentPct < target){
+        animTimer = setTimeout(function(){ animateTo(target); }, 14);
+      }
     }
 
     steps.forEach(function(s){
       setTimeout(function(){
-        // Animate bar
+        if(dismissed) return;
         bar.classList.add('active');
         animateTo(s.pct);
-
-        // Update title on final step
         if(s.ok && titleEl) titleEl.textContent = 'SYSTEM ONLINE';
 
-        // Add log line
         var line = document.createElement('div');
         line.className = 'inst-line' + (s.ok ? ' ok' : '');
         line.innerHTML =
@@ -4591,25 +4615,30 @@ document.addEventListener('DOMContentLoaded', function(){
           '<span class="inst-line-text">' + s.t + (s.ok ? '' : '...') + '</span>' +
           '<span class="inst-line-check">' + (s.ok ? '✓' : '') + '</span>';
         linesEl.appendChild(line);
-        // Trigger transition
+
+        // Two rAF to ensure transition fires
         requestAnimationFrame(function(){
           requestAnimationFrame(function(){ line.classList.add('show'); });
         });
 
-        // Mark previous line ok
-        var prev = linesEl.children[linesEl.children.length - 2];
-        if(prev && !prev.classList.contains('ok')){
-          prev.classList.add('ok');
-          var prevCheck = prev.querySelector('.inst-line-check');
-          if(prevCheck) prevCheck.textContent = '✓';
+        // Mark previous line as done
+        var allLines = linesEl.querySelectorAll('.inst-line');
+        if(allLines.length >= 2){
+          var prev = allLines[allLines.length - 2];
+          if(prev && !prev.classList.contains('ok')){
+            prev.classList.add('ok');
+            var prevCheck = prev.querySelector('.inst-line-check');
+            if(prevCheck) prevCheck.textContent = '✓';
+          }
         }
       }, s.delay);
     });
 
-    // Auto dismiss after last step + short pause
-    setTimeout(dismiss, 3200);
+    // Safety fallback — always dismiss after max time
+    setTimeout(dismiss, 3600);
   }
 
+  // Run after DOM is ready
   if(document.readyState === 'loading'){
     document.addEventListener('DOMContentLoaded', runInstall);
   } else {
