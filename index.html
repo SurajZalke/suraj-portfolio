@@ -104,6 +104,15 @@ nav.scrolled{background:rgba(5,7,10,0.82);backdrop-filter:blur(14px);border-colo
 /* ---------- hero ---------- */
 #hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:80px;overflow:hidden;}
 
+/* ── Section video backgrounds ── */
+.section-video-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+.section-video-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 2.5s ease;will-change:opacity;}
+.section-video-bg video.sv-loaded{opacity:1;}
+.section-video-bg::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,7,10,.92) 0%,rgba(5,7,10,.78) 50%,rgba(5,7,10,.94) 100%),radial-gradient(ellipse 100% 100% at 50% 50%,transparent 20%,rgba(5,7,10,.5) 100%);}
+.section-video-bg::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(5,7,10,.05) 3px,rgba(5,7,10,.05) 4px);opacity:.35;}
+.section.section{position:relative;overflow:hidden;}
+.section.section > .wrap{position:relative;z-index:2;}
+
 /* ── Hero video background ── */
 #hero-video-wrap{
   position:absolute;inset:0;z-index:0;overflow:hidden;
@@ -4610,28 +4619,119 @@ document.addEventListener('DOMContentLoaded', function(){
 (function(){
   var vid = document.getElementById('hero-video');
   if(!vid) return;
-  // Respect reduced motion — pause video if user prefers
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced){ vid.pause(); vid.style.display='none'; return; }
-  // Fade in once enough data is loaded
+  vid.muted = true;
+  vid.loop = true;
+  vid.playsInline = true;
   function onReady(){
     vid.classList.add('loaded');
-    vid.play().catch(function(){});
+    var p = vid.play();
+    if(p && p.catch) p.catch(function(){});
   }
-  if(vid.readyState >= 3){
-    onReady();
-  } else {
-    vid.addEventListener('canplaythrough', onReady, {once:true});
+  if(vid.readyState >= 2){ onReady(); }
+  else {
+    vid.addEventListener('canplay', onReady, {once:true});
     vid.addEventListener('loadeddata', onReady, {once:true});
+    // Fallback — if nothing fires in 3s just try to play
+    setTimeout(function(){ if(!vid.classList.contains('loaded')){ onReady(); } }, 3000);
   }
+  // Ensure video keeps playing if tab regains focus
+  document.addEventListener('visibilitychange', function(){
+    if(!document.hidden && vid.paused){
+      var p = vid.play();
+      if(p && p.catch) p.catch(function(){});
+    }
+  });
   // Subtle parallax on scroll
   window.addEventListener('scroll', function(){
     var sy = window.scrollY;
-    var maxH = window.innerHeight;
-    if(sy > maxH) return;
-    var pct = sy / maxH;
-    vid.style.transform = 'scale(1.0) translateY(' + (pct * 8) + '%)';
+    if(sy > window.innerHeight) return;
+    vid.style.transform = 'scale(1.04) translateY(' + (sy / window.innerHeight * 6) + '%)';
   }, {passive:true});
+})();
+
+// ── Section video backgrounds (Pexels free CDN) ──
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced) return;
+
+  // Free Pexels video URLs — dark/tech themed, matched to each section
+  var sectionVideos = {
+    'journey':      'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
+    'mindset':      'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
+    'diagram':      'https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4',
+    'sk':           'https://videos.pexels.com/video-files/3130284/3130284-uhd_2560_1440_25fps.mp4',
+    'work':         'https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4',
+    'stack':        'https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4',
+    'philosophy':   'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
+    'lab':          'https://videos.pexels.com/video-files/3130284/3130284-uhd_2560_1440_25fps.mp4',
+    'about':        'https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4',
+    'certifications':'https://videos.pexels.com/video-files/2278095/2278095-uhd_2560_1440_30fps.mp4',
+    'partner':      'https://videos.pexels.com/video-files/3129671/3129671-uhd_2560_1440_30fps.mp4',
+    'team':         'https://videos.pexels.com/video-files/1851190/1851190-hd_1920_1080_25fps.mp4',
+    'contact':      'https://videos.pexels.com/video-files/3130284/3130284-uhd_2560_1440_25fps.mp4'
+  };
+
+  // Inject video backgrounds lazily using IntersectionObserver
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(!entry.isIntersecting) return;
+      var sec = entry.target;
+      var id = sec.id;
+      var url = sectionVideos[id];
+      if(!url) return;
+      // Already injected?
+      if(sec.querySelector('.section-video-bg')) return;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'section-video-bg';
+
+      var vid = document.createElement('video');
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.setAttribute('aria-hidden','true');
+      vid.setAttribute('preload','none');
+
+      var src = document.createElement('source');
+      src.src = url;
+      src.type = 'video/mp4';
+      vid.appendChild(src);
+      wrap.appendChild(vid);
+
+      // Insert as first child of section
+      sec.insertBefore(wrap, sec.firstChild);
+
+      // Load and play
+      vid.load();
+      function tryPlay(){
+        vid.classList.add('sv-loaded');
+        var p = vid.play();
+        if(p && p.catch) p.catch(function(){});
+      }
+      if(vid.readyState >= 2){ tryPlay(); }
+      else {
+        vid.addEventListener('canplay', tryPlay, {once:true});
+        vid.addEventListener('loadeddata', tryPlay, {once:true});
+        setTimeout(function(){ if(!vid.classList.contains('sv-loaded')) tryPlay(); }, 4000);
+      }
+
+      // Keep playing on visibility change
+      document.addEventListener('visibilitychange', function(){
+        if(!document.hidden && vid.paused){
+          var p = vid.play();
+          if(p && p.catch) p.catch(function(){});
+        }
+      });
+
+      io.unobserve(sec);
+    });
+  }, {threshold: 0.05, rootMargin: '200px'});
+
+  document.querySelectorAll('section.section').forEach(function(sec){
+    if(sectionVideos[sec.id]) io.observe(sec);
+  });
 })();
 
 // ── SYSTEM INSTALL ANIMATION ──
